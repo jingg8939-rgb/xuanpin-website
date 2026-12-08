@@ -360,6 +360,102 @@
       "cta": "Become a Partner"
     }
   },
+  "qualityLab": {
+    "title": "Quality & Laboratory",
+    "subtitle": "From incoming raw materials to final shipment, every batch is tested, documented and traceable.",
+    "lab": {
+      "title": "In-House Testing Laboratory",
+      "p1": "Our laboratory supports both routine quality control and new product development. Every production batch is sampled and tested against agreed specifications before it leaves the factory.",
+      "p2": "For customized projects, we run formulation trials and provide samples for customer validation before mass production, so the approved sample and the delivered goods stay consistent.",
+      "point1": "Dedicated QC team following standardized test procedures",
+      "point2": "Batch-by-batch testing with retained samples for traceability",
+      "point3": "Formulation development and small-batch trials for custom requirements",
+      "point4": "Test reports and certificates available on request",
+      "imageAlt": "Xuanpin quality control laboratory"
+    },
+    "tests": {
+      "title": "Key Test Items",
+      "subtitle": "Routine inspection items for masterbatch quality control.",
+      "items": {
+        "mfr": {
+          "name": "Melt Flow Rate (MFR)",
+          "desc": "Measured per ISO 1133 to confirm flowability and processing stability, and to keep batch-to-batch consistency."
+        },
+        "ash": {
+          "name": "Ash Content",
+          "desc": "Determines actual filler loading per ISO 3451, verifying that the formulation matches the agreed specification."
+        },
+        "moisture": {
+          "name": "Moisture Content",
+          "desc": "Controls residual moisture to prevent bubbles, silver streaks and surface defects in film and injection molding."
+        },
+        "dispersion": {
+          "name": "Filler & Pigment Dispersion",
+          "desc": "Checks dispersion quality to avoid specks, gels and agglomerates that affect film appearance and strength."
+        },
+        "tensile": {
+          "name": "Tensile Strength & Elongation",
+          "desc": "Mechanical properties tested per ISO 527 to verify reinforcement or toughening performance in the final product."
+        },
+        "density": {
+          "name": "Density",
+          "desc": "Measured per ISO 1183 as a fast consistency check on composition and filler content."
+        },
+        "color": {
+          "name": "Color Difference (ΔE)",
+          "desc": "Color difference is measured against the approved standard to keep color consistent between batches."
+        },
+        "thermal": {
+          "name": "Thermal Stability",
+          "desc": "Heat aging and processing stability checks confirm that properties are maintained during extrusion and molding."
+        }
+      }
+    },
+    "process": {
+      "title": "Quality Control Process",
+      "subtitle": "Four checkpoints covering the whole production cycle.",
+      "steps": {
+        "iqc": {
+          "title": "Incoming Inspection (IQC)",
+          "desc": "Resins, fillers and additives are checked against specifications and supplier documents before entering production."
+        },
+        "ipqc": {
+          "title": "In-Process Control (IPQC)",
+          "desc": "Samples are taken during compounding to monitor MFR, moisture and dispersion, keeping the process within specification."
+        },
+        "oqc": {
+          "title": "Final Inspection (OQC)",
+          "desc": "Each finished batch is tested before packing, and only batches that meet the specification are released for shipment."
+        },
+        "traceability": {
+          "title": "Sample Retention & Traceability",
+          "desc": "Retained samples and batch records allow every shipment to be traced back to its production and test data."
+        }
+      }
+    },
+    "certs": {
+      "title": "Certifications & Compliance",
+      "items": {
+        "iso": {
+          "name": "ISO 9001:2015",
+          "desc": "Quality management system certified and maintained through regular recertification audits."
+        },
+        "okcompost": {
+          "name": "TUV AUSTRIA OK Compost",
+          "desc": "Our PBAT compound masterbatch has passed TUV AUSTRIA OK Compost certification, meeting EN 13432 industrial compostability requirements."
+        },
+        "rohs": {
+          "name": "RoHS Compliant",
+          "desc": "Applicable products comply with RoHS restricted substance requirements."
+        }
+      }
+    },
+    "cta": {
+      "title": "Need a Test Report or Free Sample?",
+      "desc": "Tell us your resin, process and target specification. We can provide test reports, technical data and free samples for your evaluation.",
+      "button": "Contact Our Team"
+    }
+  },
   "contact": {
     "title": "Contact Us",
     "subtitle": "Get in touch with our team for inquiries and quotes",

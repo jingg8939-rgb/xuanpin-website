@@ -31,7 +31,7 @@ export default function Header() {
     { href: "/", label: t("home") },
     { href: "/products", label: t("products"), hasDropdown: true },
     { href: "/products", label: t("applications") },
-    { href: "/about", label: t("quality") },
+    { href: "/quality-lab", label: t("quality") },
     { href: "/about", label: t("about") },
     { href: "/news", label: t("news") },
     { href: "/contact", label: t("contact") },

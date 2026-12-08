@@ -16,7 +16,7 @@ export default function Footer() {
 
   const companyLinks = [
     { href: "/about", label: t("aboutUs") },
-    { href: "/about", label: t("qualityLab") },
+    { href: "/quality-lab", label: t("qualityLab") },
     { href: "/products", label: t("applications") },
     { href: "/news", label: t("newsCenter") },
     { href: "/contact", label: t("contactUs") },
