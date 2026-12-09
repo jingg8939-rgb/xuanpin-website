@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import { Menu, X, Globe, ChevronDown } from "lucide-react";
@@ -12,6 +12,21 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const productsRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openProducts = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setIsProductsOpen(true);
+  };
+
+  const scheduleCloseProducts = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setIsProductsOpen(false), 250);
+  };
   const pathname = usePathname();
 
   useEffect(() => {
@@ -36,6 +51,37 @@ export default function Header() {
     { href: "/news", label: t("news") },
     { href: "/contact", label: t("contact") },
   ];
+
+  const productMenu = [
+    { href: "/products", label: t("allProducts") },
+    { href: "/products?category=biodegradable", label: t("biodegradable") },
+    { href: "/products?category=mineral", label: t("mineral") },
+    { href: "/products?category=performance", label: t("functionalPerformance") },
+  ];
+
+  useEffect(() => {
+    if (!isProductsOpen) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (productsRef.current && !productsRef.current.contains(event.target as Node)) {
+        setIsProductsOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsProductsOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isProductsOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
 
   const currentLocale = pathname.split("/")[1] || "en";
 
@@ -82,12 +128,16 @@ export default function Header() {
               <div key={idx} className="relative">
                 {link.hasDropdown ? (
                   <div
+                    ref={productsRef}
                     className="relative"
-                    onMouseEnter={() => setIsProductsOpen(true)}
-                    onMouseLeave={() => setIsProductsOpen(false)}
+                    onMouseEnter={openProducts}
+                    onMouseLeave={scheduleCloseProducts}
                   >
-                    <Link
-                      href={link.href}
+                    <button
+                      type="button"
+                      onClick={() => setIsProductsOpen(!isProductsOpen)}
+                      aria-expanded={isProductsOpen}
+                      aria-haspopup="true"
                       className={cn(
                         "flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition-colors",
                         pathname === link.href || pathname.startsWith(link.href + "/")
@@ -96,34 +146,27 @@ export default function Header() {
                       )}
                     >
                       {link.label}
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    </Link>
+                      <ChevronDown
+                        className={cn(
+                          "w-3.5 h-3.5 transition-transform",
+                          isProductsOpen && "rotate-180"
+                        )}
+                      />
+                    </button>
                     {isProductsOpen && (
-                      <div className="absolute top-full left-0 mt-1 w-72 rounded-lg bg-white shadow-xl border border-gray-100 py-2 z-50">
-                        <Link
-                          href="/products"
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#C8102E]"
-                        >
-                          {t("allProducts")}
-                        </Link>
-                        <Link
-                          href="/products?category=biodegradable"
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#C8102E]"
-                        >
-                          {t("biodegradable")}
-                        </Link>
-                        <Link
-                          href="/products?category=mineral"
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#C8102E]"
-                        >
-                          {t("mineral")}
-                        </Link>
-                        <Link
-                          href="/products?category=performance"
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#C8102E]"
-                        >
-                          {t("functionalPerformance")}
-                        </Link>
+                      <div className="absolute top-full left-0 pt-2 z-50">
+                        <div className="w-72 rounded-lg bg-white shadow-xl border border-gray-100 py-2">
+                          {productMenu.map((item) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setIsProductsOpen(false)}
+                              className="block px-4 py-3 text-sm leading-5 text-gray-700 hover:bg-gray-50 hover:text-[#C8102E]"
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -211,15 +254,29 @@ export default function Header() {
         <div className="border-t border-gray-100 bg-white lg:hidden">
           <nav className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
             {navLinks.map((link, idx) => (
-              <Link
-                key={idx}
-                href={link.href}
-                className={cn(
-                  "block rounded-md px-3 py-2 text-base font-medium transition-colors text-[#333333] hover:text-[#C8102E] hover:bg-gray-50"
+              <div key={idx}>
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "block rounded-md px-3 py-2 text-base font-medium transition-colors text-[#333333] hover:text-[#C8102E] hover:bg-gray-50"
+                  )}
+                >
+                  {link.label}
+                </Link>
+                {link.hasDropdown && (
+                  <div className="ml-3 mb-2 border-l-2 border-gray-100 pl-3">
+                    {productMenu.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="block rounded-md px-3 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#C8102E]"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
                 )}
-              >
-                {link.label}
-              </Link>
+              </div>
             ))}
 
             {/* Mobile Language Switcher */}
