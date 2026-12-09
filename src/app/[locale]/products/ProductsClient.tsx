@@ -2,138 +2,148 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { useState } from "react";
 import { getAllProductsLocalized } from "@/data/products";
-import type { Locale } from "@/data/products";
 
-export default function ProductsPage({
+type LocalizedProducts = ReturnType<typeof getAllProductsLocalized>;
+
+type CategoryId = "biodegradable" | "mineral" | "performance";
+
+type ProductEntry = {
+  slug: string;
+  homeItem?: number;
+};
+
+const CATEGORY_CONFIG: {
+  id: CategoryId;
+  items: ProductEntry[];
+}[] = [
+  {
+    id: "biodegradable",
+    items: [
+      { slug: "pbat-ab-masterbatch-system", homeItem: 0 },
+      { slug: "pla-compound-masterbatch", homeItem: 1 },
+      { slug: "pbat-biodegradable-masterbatch", homeItem: 2 },
+      { slug: "bamboo-powder-masterbatch", homeItem: 3 },
+    ],
+  },
+  {
+    id: "mineral",
+    items: [
+      { slug: "caco3-masterbatch", homeItem: 0 },
+      { slug: "barium-sulfate-masterbatch", homeItem: 1 },
+      { slug: "talc-masterbatch", homeItem: 2 },
+    ],
+  },
+  {
+    id: "performance",
+    items: [
+      { slug: "defoamer-masterbatch", homeItem: 0 },
+      { slug: "ppa-masterbatch", homeItem: 1 },
+      { slug: "slip-anti-block-masterbatch", homeItem: 2 },
+      { slug: "anti-static-masterbatch", homeItem: 3 },
+      { slug: "antioxidant-masterbatch", homeItem: 4 },
+      { slug: "matting-masterbatch", homeItem: 5 },
+      { slug: "white-masterbatch", homeItem: 6 },
+      { slug: "whitening-masterbatch", homeItem: 7 },
+      { slug: "transparent-filler-masterbatch" },
+      { slug: "photo-oxidation-masterbatch", homeItem: 8 },
+    ],
+  },
+];
+
+export default function ProductsClient({
   products,
-  locale,
   initialCategory,
 }: {
-  products: ReturnType<typeof getAllProductsLocalized>;
+  products: LocalizedProducts;
   locale: string;
   initialCategory?: string;
 }) {
   const t = useTranslations("products");
-  const [activeCategory, setActiveCategory] = useState<string>(initialCategory || "all");
+  const home = useTranslations("home.products");
+  const activeCategory = CATEGORY_CONFIG.some(({ id }) => id === initialCategory)
+    ? initialCategory
+    : "all";
 
-  const categories = [
-    { id: "all", label: t("categories.all") },
-    { id: "biodegradable", label: t("categories.biodegradable") },
-    { id: "mineral", label: t("categories.mineral") },
-    { id: "performance", label: t("categories.performance") },
-  ];
-
-  const filteredProducts =
-    activeCategory === "all"
-      ? products
-      : products.filter((p) => p.category === activeCategory);
+  const productBySlug = new Map(products.map((product) => [product.slug, product]));
+  const visibleCategories = CATEGORY_CONFIG.filter(
+    ({ id }) => activeCategory === "all" || activeCategory === id,
+  );
 
   return (
-    <div className="py-12">
+    <div className="bg-gray-50 py-16 sm:py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 lg:mb-16">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">
-            {t("title")}
+            {home("title")}
           </h1>
-          <p className="text-xl text-gray-600">{t("subtitle")}</p>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            {home("subtitle")}
+          </p>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                activeCategory === category.id
-                  ? "bg-[#C8102E] text-white"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-              }`}
+        {activeCategory !== "all" && (
+          <div className="mb-8 text-center">
+            <Link
+              href="/products"
+              className="inline-flex items-center text-[#C8102E] font-semibold hover:underline"
             >
-              {category.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Why A/B Section - Only show for biodegradable or all */}
-        {(activeCategory === "all" || activeCategory === "biodegradable") && (
-          <div className="mb-16">
-            <div className="inline-block text-sm font-semibold text-[#2F3778] uppercase tracking-wider mb-3">
-              {t("whyAB.badge")}
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">
-              {t("whyAB.title")}
-            </h2>
-            <p className="text-gray-600 max-w-3xl leading-relaxed mb-8">
-              {t("whyAB.description")}
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="bg-slate-50 rounded-xl p-6 border border-gray-200"
-                >
-                  <div className="text-sm font-bold text-[#2F3778] mb-3">
-                    {t(`whyAB.features.${i}.number`)}
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-3">
-                    {t(`whyAB.features.${i}.title`)}
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {t(`whyAB.features.${i}.desc`)}
-                  </p>
-                </div>
-              ))}
-            </div>
+              ← {t("categories.all")}
+            </Link>
           </div>
         )}
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProducts.map((product) => (
-            <div
-              key={product.slug}
-              className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-200"
+        <div
+          className={`grid grid-cols-1 gap-8 ${
+            activeCategory === "all"
+              ? "md:grid-cols-3"
+              : "max-w-3xl mx-auto"
+          }`}
+        >
+          {visibleCategories.map((category) => (
+            <section
+              id={category.id}
+              key={category.id}
+              className="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow scroll-mt-28"
             >
-              <div className="aspect-video bg-gray-100 overflow-hidden">
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6">
-                <div className="text-sm text-[#C8102E] font-medium mb-2">
-                  {product.categoryLabel}
-                </div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                  {product.name}
-                </h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  {product.shortDescription}
-                </p>
-                <div className="mb-4">
-                  <div className="text-sm font-medium text-gray-700 mb-2">
-                    {t("applications")}:
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {product.applications.slice(0, 3).map((app, idx) => (
-                      <span
-                        key={idx}
-                        className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded"
+              <h2 className="text-xl font-bold text-slate-900 mb-6 leading-snug">
+                {home(`${category.id === "performance" ? "functional" : category.id}.title`)}
+              </h2>
+              <ul className="space-y-1">
+                {category.items.map((entry) => {
+                  const product = productBySlug.get(entry.slug);
+                  if (!product) return null;
+
+                  const productName =
+                    entry.homeItem === undefined
+                      ? product.name
+                      : home(`${category.id === "performance" ? "functional" : category.id}.items.${entry.homeItem}`);
+
+                  return (
+                    <li key={entry.slug}>
+                      <Link
+                        href={`/products/${entry.slug}`}
+                        className="flex items-start gap-2 rounded-md px-2 py-2 -mx-2 text-gray-600 hover:text-[#C8102E] hover:bg-gray-50 transition-colors"
                       >
-                        {app}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="inline-block text-[#C8102E] font-medium text-sm hover:underline"
-                >
-                  {t("learnMore")} →
-                </Link>
-              </div>
-            </div>
+                        <svg
+                          className="w-4 h-4 mt-1 text-[#C8102E] shrink-0"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                          aria-hidden="true"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                        <span className="leading-6">{productName}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
         </div>
       </div>
