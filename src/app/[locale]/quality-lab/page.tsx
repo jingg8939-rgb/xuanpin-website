@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import Link from "next/link";
 
 export async function generateMetadata({
@@ -36,6 +37,7 @@ export default async function QualityLabPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("qualityLab");
 
   return (
@@ -76,10 +78,13 @@ export default async function QualityLabPage({
               </ul>
             </div>
             <div className="relative">
-              <img
+              <Image
                 src="/story_lab.jpg"
                 alt={t("lab.imageAlt")}
-                className="rounded-lg shadow-lg w-full"
+                width={1280}
+                height={1280}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="rounded-lg shadow-lg w-full h-auto"
               />
             </div>
           </div>

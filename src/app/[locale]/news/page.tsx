@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
 export async function generateMetadata({
@@ -19,6 +19,7 @@ export default async function NewsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("news");
 
   const newsItems = [
@@ -80,6 +81,7 @@ export default async function NewsPage({
                     src={ex.image}
                     alt={ex.title}
                     fill
+                    sizes="400px"
                     className="object-cover"
                   />
                 </div>

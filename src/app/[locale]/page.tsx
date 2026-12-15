@@ -1,5 +1,7 @@
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import { Link } from "@/i18n/routing";
+import HeroVideo from "@/components/HeroVideo";
 
 export async function generateMetadata({
   params,
@@ -21,6 +23,7 @@ export default async function HomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("home");
 
   const whyItems = [
@@ -118,14 +121,7 @@ export default async function HomePage({
             {/* Right: Video */}
             <div className="relative">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <video
-                  className="w-full h-[420px] lg:h-[480px] object-cover"
-                  src="/hero-video-complete.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                />
+                <HeroVideo />
               </div>
               {/* RoHS Badge - top right */}
               <div className="absolute -top-3 -right-3 bg-[#C8102E] text-white text-xs font-bold px-3 py-1.5 rounded-md shadow-lg">
@@ -316,19 +312,28 @@ export default async function HomePage({
             </div>
             {/* Right: Images */}
             <div className="flex flex-col gap-6">
-              <img
+              <Image
                 src={storyImages[0]}
                 alt="Production facility"
+                width={1200}
+                height={800}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full h-64 object-cover rounded-xl shadow-lg"
               />
-              <img
+              <Image
                 src={storyImages[1]}
                 alt="Quality lab"
+                width={1200}
+                height={800}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full h-64 object-cover rounded-xl shadow-lg"
               />
-              <img
+              <Image
                 src={storyImages[2]}
                 alt="Warehouse"
+                width={1200}
+                height={800}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full h-64 object-cover rounded-xl shadow-lg"
               />
             </div>
@@ -356,9 +361,12 @@ export default async function HomePage({
                 key={i}
                 className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
               >
-                <img
+                <Image
                   src={factoryImages[i]}
                   alt={t(`factories.items.${i}.name`)}
+                  width={1000}
+                  height={700}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="w-full h-56 object-cover"
                 />
                 <div className="p-6">
@@ -419,10 +427,13 @@ export default async function HomePage({
             </p>
           </div>
           <div className="max-w-2xl mx-auto">
-            <img
+            <Image
               src="/chinaplas-2026-group.jpg"
               alt="Chinaplas Exhibition 2026"
-              className="w-full rounded-xl shadow-lg mb-8"
+              width={1280}
+              height={1708}
+              sizes="(max-width: 768px) 100vw, 672px"
+              className="w-full h-auto rounded-xl shadow-lg mb-8"
             />
             <p className="text-gray-600 text-center leading-relaxed mb-6">
               {t("chinaplas.desc")}

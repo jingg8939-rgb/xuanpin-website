@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import Image from "next/image";
 import type { Product, LocalizedContent } from "@/data/products";
 
 type ProductWithContent = Product & LocalizedContent;
@@ -38,11 +39,14 @@ export default function ProductDetailClient({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Image Gallery */}
           <div>
-            <div className="bg-white rounded-lg border border-gray-100 flex items-center justify-center overflow-hidden p-4" style={{maxHeight: '400px'}}>
-              <img
+            <div className="relative h-[400px] bg-white rounded-lg border border-gray-100 overflow-hidden">
+              <Image
                 src={productImage}
                 alt={`${product.name}`}
-                className="max-w-full max-h-[380px] object-contain rounded"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-contain p-4"
               />
             </div>
           </div>
@@ -350,7 +354,7 @@ export default function ProductDetailClient({
                     "Talc Content": "talcContent",
                   };
                   const key = SPEC_KEY_MAP[spec.label];
-                  const localizedLabel = key ? t(`specLabels.${key}` as any) : spec.label;
+                  const localizedLabel = key ? t(`specLabels.${key}`) : spec.label;
                   return (
                     <tr key={idx} className="hover:bg-gray-50">
                       <td className="px-6 py-4 text-sm text-gray-600">

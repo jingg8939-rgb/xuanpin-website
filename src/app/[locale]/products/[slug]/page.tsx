@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { products, getLocalizedProduct } from "@/data/products";
 import type { Locale } from "@/data/products";
@@ -36,6 +36,7 @@ export default async function ProductDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const product = products.find((p) => p.slug === slug);
 
   if (!product) {

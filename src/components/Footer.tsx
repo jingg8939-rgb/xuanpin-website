@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { MapPin, Phone, Mail } from "lucide-react";
 
@@ -29,10 +30,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-4">
-              <img
+              <Image
                 src="/logo.png"
                 alt="Xuanpin Logo"
-                className="h-10 w-10 rounded-lg object-contain"
+                width={40}
+                height={40}
+                  className="h-10 w-10 rounded-lg object-contain"
               />
               <div className="flex flex-col">
                 <span className="text-lg font-bold text-white leading-tight">

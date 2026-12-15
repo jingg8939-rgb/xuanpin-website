@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import Link from "next/link";
 
 export async function generateMetadata({
@@ -21,6 +22,7 @@ export default async function AboutPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("about");
 
   const stats = [
@@ -95,10 +97,13 @@ export default async function AboutPage({
               </Link>
             </div>
             <div className="relative">
-              <img
+              <Image
                 src="/images/about/factory.jpg"
                 alt="Manufacturing facility"
-                className="rounded-lg shadow-lg w-full"
+                width={1200}
+                height={1600}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="rounded-lg shadow-lg w-full h-auto"
               />
             </div>
           </div>
