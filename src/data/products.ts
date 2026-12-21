@@ -130,10 +130,10 @@ export const products: Product[] = [
       { label: "Density", value: "1.20-1.30 g/cm³" },
     ],
     en: {
-      name: "PLA A/B Masterbatch",
+      name: "PLA Bio fillermasterbatch",
       categoryLabel: "Biodegradable Masterbatch Solutions",
       shortDescription: "Separate A/B or pre-mixed A+B options for rigid and semi-rigid biodegradable products.",
-      description: "Our PLA A/B Masterbatch provides an ideal solution for rigid and semi-rigid biodegradable products. With excellent processability, surface finish, and formulation flexibility, it is suitable for injection molding, thermoforming, sheet extrusion, and 3D printing filament production. We also offer ready-to-use PLA 3D printing filaments for direct use in 3D printing applications.",
+      description: "Our PLA Bio fillermasterbatch provides an ideal solution for rigid and semi-rigid biodegradable products. With excellent processability, surface finish, and formulation flexibility, it is suitable for injection molding, thermoforming, sheet extrusion, and 3D printing filament production. We also offer ready-to-use PLA 3D printing filaments for direct use in 3D printing applications.",
       applications: ["Cups & containers", "Cutlery", "Packaging trays", "3D printing filament"],
       features: [
         "High transparency option available",

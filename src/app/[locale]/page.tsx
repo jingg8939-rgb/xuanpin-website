@@ -51,7 +51,7 @@ export default async function HomePage({
   const productLinks: Record<string, string> = {
     "PBAT Bio filler masterbatch": "/products/pbat-ab-masterbatch-system",
     "PBAT A/B 母粒": "/products/pbat-ab-masterbatch-system",
-    "PLA A/B Masterbatch": "/products/pla-compound-masterbatch",
+    "PLA Bio fillermasterbatch": "/products/pla-compound-masterbatch",
     "PLA A/B 母粒": "/products/pla-compound-masterbatch",
     "Starch-Based Masterbatch": "/products/pbat-biodegradable-masterbatch",
     "淀粉基母粒": "/products/pbat-biodegradable-masterbatch",
