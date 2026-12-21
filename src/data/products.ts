@@ -48,10 +48,10 @@ export const products: Product[] = [
       { label: "Density", value: "1.15-1.25 g/cm³" },
     ],
     en: {
-      name: "PBAT A/B Masterbatch",
+      name: "PBAT Bio filler masterbatch",
       categoryLabel: "Biodegradable Masterbatch Solutions",
       shortDescription: "Separate A/B or pre-mixed A+B options for fully biodegradable and compostable plastic products.",
-      description: "Our PBAT A/B Masterbatch is engineered for producing fully biodegradable and compostable plastic products. Based on PBAT resin with optimized additives, it delivers excellent film blowing performance, mechanical strength, and complete biodegradability in industrial composting conditions.",
+      description: "Our PBAT Bio filler masterbatch is engineered for producing fully biodegradable and compostable plastic products. Based on PBAT resin with optimized additives, it delivers excellent film blowing performance, mechanical strength, and complete biodegradability in industrial composting conditions.",
       applications: ["Compostable bags", "Mulch films", "Food packaging", "Shopping bags"],
       features: [
         "Full biodegradability per EN 13432",
